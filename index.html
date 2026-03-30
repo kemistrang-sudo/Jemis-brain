@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Nexus | Strategic Partnership</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #fcfcfc;
+  --bg-secondary: #f4f4f4;
+  --text-main: #1a1a1a;
+  --text-muted: #666;
+  --accent: #2c3e50; /* Deep Slate - Professional & Grounded */
+  --gold: #b2945e;   /* Elegant Gold - For Wisdom & Faith */
+  --border: #e0e0e0;
+  --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; cursor: none !important; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===================== THE LAW CURSOR ===================== */
+#law-cursor {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  z-index: 999999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+}
+.scales-icon {
+  fill: var(--accent);
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+  transition: 0.3s;
+}
+
+/* ===================== HEADER ===================== */
+header {
+  padding: 60px 10%;
+  border-bottom: 1px solid var(--border);
+  background: white;
+  text-align: left;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.subtitle {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* ===================== MAIN CONTAINER ===================== */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  padding: 50px 10%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 40px;
+  transition: var(--transition);
+  position: relative;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.card-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: block;
+  font-weight: 600;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+/* ===================== MODULES ===================== */
+
+/* Daily Motivation & Biblical Section */
+.motivation-box {
+  background: #f9f9f9;
+  border-left: 3px solid var(--gold);
+  padding: 25px;
+  margin-bottom: 15px;
+}
+
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.bible-ref {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.affirmation {
+  font-size: 0.95rem;
+  color: #555;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+/* Energy & Planning */
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.status-tag {
+  font-size: 0.75rem;
+  background: var(--bg-secondary);
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+/* ===================== INTERACTIVE ELEMENTS ===================== */
+.action-bar {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background: var(--gold);
+}
+
+#focus-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: #fff;
+  z-index: 10000;
+  display: none;
+  justify-content: center; align-items: center; text-align: center;
+}
+
+@keyframes fadeIn { 
+  from { opacity: 0; transform: translateY(20px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}
+
+</style>
+</head>
+<body>
+
+<div id="law-cursor">
+    <svg class="scales-icon" viewBox="0 0 24 24" width="32" height="32">
+        <path d="M12 2c-.55 0-1 .45-1 1v1.07c-3.38.44-6 3.32-6 6.81l-1.92 1.35c-.41.29-.6.78-.47 1.26.13.48.54.81 1.04.81H6c0 4.42 3.58 8 8 8s8-3.58 8-8h2.35c.5 0 .91-.33 1.04-.81.13-.48-.06-.97-.47-1.26L21 10.88c0-3.49-2.62-6.37-6-6.81V3c0-.55-.45-1-1-1zM7.14 12.11L12 8.7l4.86 3.41H7.14zM14 19c-2.76 0-5-2.24-5-5h10c0 2.76-2.24 5-5 5z"/>
+    </svg>
+</div>
+
+<header>
+  <div class="subtitle">Nexus Protocol // Jurisprudence of Love</div>
+  <h1>The Strategic Partnership</h1>
+</header>
+
+<div class="container">
+  
+  <section class="card" style="grid-column: span 2;">
+    <span class="card-label">Divine & Daily Counsel</span>
+    <div id="motivation-content">
+      <div class="motivation-box">
+        <span class="quote-text" id="scripture">"For God has not given us a spirit of fear, but of power and of love and of a sound mind."</span>
+        <span class="bible-ref" id="reference">2 Timothy 1:7</span>
+      </div>
+      <p class="affirmation" id="daily-word">
+        Navigate your complexities today with the same grace and precision that defined your path to success. Your brilliance is not just a career; it is a legacy.
+      </p>
+    </div>
+    <button class="btn" style="margin-top:20px; background: none; color: var(--gold); border: 1px solid var(--gold);" onclick="refreshMotivation()">New Counsel</button>
+  </section>
+
+  <section class="card">
+    <span class="card-label">Energy Guard</span>
+    <h2>Operational Bandwidth</h2>
+    <div class="list-item"><span>Monday — Friday</span><span class="status-tag">Professional Focus</span></div>
+    <div class="list-item"><span>Saturday Morning</span><span class="status-tag" style="color: var(--gold);">Sanctuary / Recovery</span></div>
+    <div class="list-item"><span>Evening Engagements</span><span class="status-tag">By Appointment Only</span></div>
+    <p style="margin-top:20px; font-size: 0.75rem; color: #999; font-style: italic;">Note: Spontaneous social demands are automatically filtered to protect mental clarity.</p>
+  </section>
+
+  <section class="card">
+    <span class="card-label">The Library</span>
+    <h2>Intellectual Exchange</h2>
+    <div class="list-item"><span>African Literature Review</span></div>
+    <div class="list-item"><span>OHADA Legal Frameworks</span></div>
+    <div class="list-item"><span>Digital Economy Taxation</span></div>
+    <div class="list-item"><span>Mbougar Sarr Study Group</span></div>
+  </section>
+
+  <section class="card">
+    <span class="card-label">The Ledger</span>
+    <h2>Mutual Alignment</h2>
+    <p style="font-size: 0.95rem; color: #555; margin-bottom: 15px;">
+      "Intimacy is an act of design. This partnership acknowledges the weight of your leadership and the precision of your mind."
+    </p>
+    <div class="list-item"><span>Protocol Status</span><span class="status-tag" style="background: #e8f5e9; color: #2e7d32;">Fully Aligned</span></div>
+  </section>
+
+</div>
+
+<div class="action-bar">
+  <button class="btn" onclick="toggleFocus()">Request Sanctuary Mode</button>
+</div>
+
+<div id="focus-overlay" onclick="toggleFocus()">
+  <h2 style="font-family: 'Playfair Display'; color: #999; font-weight: 400; font-style: italic;">
+    The court of public life is adjourned.<br>Welcome to the quiet.
+  </h2>
+</div>
+
+<script>
+// CUSTOM CURSOR LOGIC
+const cursor = document.getElementById('law-cursor');
+const icon = cursor.querySelector('.scales-icon');
+
+document.addEventListener('mousemove', (e) => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+// INTERACTIVE CURSOR
+document.querySelectorAll('button, .card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    icon.style.transform = 'rotate(15deg) scale(1.2)';
+    icon.style.fill = '#b2945e'; // Gold hover
+  });
+  el.addEventListener('mouseleave', () => {
+    icon.style.transform = 'rotate(0deg) scale(1)';
+    icon.style.fill = '#2c3e50';
+  });
+});
+
+// MOTIVATION DATABASE
+const motivations = [
+  {
+    s: "She is clothed with strength and dignity, and she laughs without fear of the future.",
+    r: "Proverbs 31:25",
+    w: "Your preparation is your power. Trust the discipline you've built; your future is already aligned."
+  },
+  {
+    s: "Commit your work to the Lord, and your plans will be established.",
+    r: "Proverbs 16:3",
+    w: "Your professional rigor is a form of integrity. Every document you draft is a brick in the house of your legacy."
+  },
+  {
+    s: "I can do all things through Christ who strengthens me.",
+    r: "Philippians 4:13",
+    w: "Whether navigating complex fiscal codes or supporting your family, you possess an inexhaustible source of strength."
+  },
+  {
+    s: "The Lord will manifest justice for you; He will make your righteousness shine like the dawn.",
+    r: "Psalm 37:6",
+    w: "Continue to advocate for truth and clarity. Your analytical mind is one of your greatest gifts to the world."
+  }
+];
+
+function refreshMotivation() {
+  const random = motivations[Math.floor(Math.random() * motivations.length)];
+  document.getElementById('scripture').textContent = `"${random.s}"`;
+  document.getElementById('reference').textContent = random.r;
+  document.getElementById('daily-word').textContent = random.w;
+}
+
+// FOCUS MODE TOGGLE
+function toggleFocus() {
+  const overlay = document.getElementById('focus-overlay');
+  overlay.style.display = (overlay.style.display === 'flex') ? 'none' : 'flex';
+}
+
+// STAGGERED REVEAL
+document.querySelectorAll('.card').forEach((card, i) => {
+  card.style.animationDelay = `${i * 0.1}s`;
+});
+</script>
+
+</body>
+</html>
