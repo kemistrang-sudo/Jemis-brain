@@ -1,335 +1,177 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Nexus | Strategic Partnership</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<title>The Nexus | Strategic Partnership Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-primary: #fcfcfc;
-  --bg-secondary: #f4f4f4;
-  --text-main: #1a1a1a;
-  --text-muted: #666;
-  --accent: #2c3e50; /* Deep Slate - Professional & Grounded */
-  --gold: #b2945e;   /* Elegant Gold - For Wisdom & Faith */
-  --border: #e0e0e0;
-  --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  --bg-primary: #fcfcfc; --text-main: #1a1a1a; --accent: #2c3e50; --gold: #b2945e; --border: #e0e0e0;
 }
-
 * { margin:0; padding:0; box-sizing:border-box; cursor: none !important; }
+body { background-color: var(--bg-primary); color: var(--text-main); font-family: 'Inter', 'Noto Sans KR', sans-serif; line-height: 1.6; }
 
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-main);
-  font-family: 'Inter', sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
+/* ===================== LAW CURSOR ===================== */
+#law-cursor { position: fixed; width: 32px; height: 32px; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; }
+.scales-icon { fill: var(--accent); transition: 0.3s; }
+
+/* ===================== SECURITY SPLASH ===================== */
+#splash {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff;
+    z-index: 1000000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
 }
+.splash-box { max-width: 500px; text-align: center; border: 1px solid var(--border); padding: 40px; }
 
-/* ===================== THE LAW CURSOR ===================== */
-#law-cursor {
-  position: fixed;
-  width: 32px;
-  height: 32px;
-  pointer-events: none;
-  z-index: 999999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s ease-out;
-}
-.scales-icon {
-  fill: var(--accent);
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
-  transition: 0.3s;
-}
+/* ===================== LAYOUT ===================== */
+header { padding: 80px 10% 40px; border-bottom: 1px solid var(--border); background: white; position: relative; }
+.lang-switcher { position: absolute; top: 30px; right: 10%; display: flex; gap: 10px; }
+.lang-btn { background: none; border: 1px solid var(--border); padding: 5px 12px; font-size: 0.7rem; color: var(--text-main); }
+.container { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; padding: 50px 10%; max-width: 1400px; margin: 0 auto; }
 
-/* ===================== HEADER ===================== */
-header {
-  padding: 60px 10%;
-  border-bottom: 1px solid var(--border);
-  background: white;
-  text-align: left;
-}
+/* ===================== CARDS & MODULES ===================== */
+.card { background: white; border: 1px solid var(--border); padding: 35px; transition: 0.4s; position: relative; }
+.card:hover { border-color: var(--gold); }
+.card-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 15px; display: block; font-weight: 600; }
+h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 20px; color: var(--accent); }
 
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--accent);
-}
+.list-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+.status-tag { font-size: 0.7rem; background: #f4f4f4; padding: 2px 8px; border-radius: 3px; color: #777; }
 
-.subtitle {
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-top: 10px;
-}
+/* Focus Mode */
+#focus-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 10000; display: none; justify-content: center; align-items: center; text-align: center; }
 
-/* ===================== MAIN CONTAINER ===================== */
-.container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 30px;
-  padding: 50px 10%;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.card {
-  background: white;
-  border: 1px solid var(--border);
-  padding: 40px;
-  transition: var(--transition);
-  position: relative;
-  animation: fadeIn 0.8s ease forwards;
-}
-
-.card:hover {
-  border-color: var(--gold);
-  transform: translateY(-5px);
-}
-
-.card-label {
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--gold);
-  margin-bottom: 20px;
-  display: block;
-  font-weight: 600;
-}
-
-h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
-  margin-bottom: 20px;
-  color: var(--accent);
-}
-
-/* ===================== MODULES ===================== */
-
-/* Daily Motivation & Biblical Section */
-.motivation-box {
-  background: #f9f9f9;
-  border-left: 3px solid var(--gold);
-  padding: 25px;
-  margin-bottom: 15px;
-}
-
-.quote-text {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.2rem;
-  font-style: italic;
-  color: var(--accent);
-  display: block;
-  margin-bottom: 10px;
-}
-
-.bible-ref {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--gold);
-  text-transform: uppercase;
-}
-
-.affirmation {
-  font-size: 0.95rem;
-  color: #555;
-  margin-top: 15px;
-  font-style: italic;
-}
-
-/* Energy & Planning */
-.list-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
-  font-size: 0.9rem;
-}
-
-.status-tag {
-  font-size: 0.75rem;
-  background: var(--bg-secondary);
-  padding: 2px 8px;
-  border-radius: 4px;
-  color: var(--text-muted);
-}
-
-/* ===================== INTERACTIVE ELEMENTS ===================== */
-.action-bar {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  display: flex;
-  gap: 15px;
-}
-
-.btn {
-  background: var(--accent);
-  color: white;
-  border: none;
-  padding: 14px 28px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  transition: var(--transition);
-}
-
-.btn:hover {
-  background: var(--gold);
-}
-
-#focus-overlay {
-  position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: #fff;
-  z-index: 10000;
-  display: none;
-  justify-content: center; align-items: center; text-align: center;
-}
-
-@keyframes fadeIn { 
-  from { opacity: 0; transform: translateY(20px); } 
-  to { opacity: 1; transform: translateY(0); } 
-}
-
+.btn-main { background: var(--accent); color: white; border: none; padding: 12px 24px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 20px; }
 </style>
 </head>
 <body>
 
 <div id="law-cursor">
-    <svg class="scales-icon" viewBox="0 0 24 24" width="32" height="32">
+    <svg class="scales-icon" viewBox="0 0 24 24" width="30" height="30">
         <path d="M12 2c-.55 0-1 .45-1 1v1.07c-3.38.44-6 3.32-6 6.81l-1.92 1.35c-.41.29-.6.78-.47 1.26.13.48.54.81 1.04.81H6c0 4.42 3.58 8 8 8s8-3.58 8-8h2.35c.5 0 .91-.33 1.04-.81.13-.48-.06-.97-.47-1.26L21 10.88c0-3.49-2.62-6.37-6-6.81V3c0-.55-.45-1-1-1zM7.14 12.11L12 8.7l4.86 3.41H7.14zM14 19c-2.76 0-5-2.24-5-5h10c0 2.76-2.24 5-5 5z"/>
     </svg>
 </div>
 
+<div id="splash">
+    <div class="splash-box">
+        <h2 id="splash-title">Confidentiality & Access Protocol</h2>
+        <p id="splash-text" style="font-size:0.85rem; color:#666; margin-bottom:20px;">Treating this connection with the professional standard of a legal audit. Unauthorized access is restricted.</p>
+        <button class="btn-main" onclick="document.getElementById('splash').style.display='none'">Authorize Entry</button>
+    </div>
+</div>
+
 <header>
-  <div class="subtitle">Nexus Protocol // Jurisprudence of Love</div>
-  <h1>The Strategic Partnership</h1>
+    <div class="lang-switcher">
+        <button class="lang-btn" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('ko')">KR</button>
+    </div>
+    <div class="subtitle" id="nav-sub">Nexus Protocol // Jurisprudence of Love</div>
+    <h1 id="nav-title">The Strategic Partnership</h1>
 </header>
 
 <div class="container">
-  
-  <section class="card" style="grid-column: span 2;">
-    <span class="card-label">Divine & Daily Counsel</span>
-    <div id="motivation-content">
-      <div class="motivation-box">
-        <span class="quote-text" id="scripture">"For God has not given us a spirit of fear, but of power and of love and of a sound mind."</span>
-        <span class="bible-ref" id="reference">2 Timothy 1:7</span>
-      </div>
-      <p class="affirmation" id="daily-word">
-        Navigate your complexities today with the same grace and precision that defined your path to success. Your brilliance is not just a career; it is a legacy.
-      </p>
-    </div>
-    <button class="btn" style="margin-top:20px; background: none; color: var(--gold); border: 1px solid var(--gold);" onclick="refreshMotivation()">New Counsel</button>
-  </section>
+    
+    <section class="card">
+        <span class="card-label" id="label-resource">Resource Library</span>
+        <h2 id="title-resource">Curated Intellectual Journey</h2>
+        <div class="list-item"><span>Mbougar Sarr – Study Notes</span><span class="status-tag">Active</span></div>
+        <div class="list-item"><span>Digital Economy Taxation Brief</span><span class="status-tag">Update Required</span></div>
+        <div class="list-item"><span>Thesis Defense Archive (Optimization)</span><span class="status-tag">Verified</span></div>
+    </section>
 
-  <section class="card">
-    <span class="card-label">Energy Guard</span>
-    <h2>Operational Bandwidth</h2>
-    <div class="list-item"><span>Monday — Friday</span><span class="status-tag">Professional Focus</span></div>
-    <div class="list-item"><span>Saturday Morning</span><span class="status-tag" style="color: var(--gold);">Sanctuary / Recovery</span></div>
-    <div class="list-item"><span>Evening Engagements</span><span class="status-tag">By Appointment Only</span></div>
-    <p style="margin-top:20px; font-size: 0.75rem; color: #999; font-style: italic;">Note: Spontaneous social demands are automatically filtered to protect mental clarity.</p>
-  </section>
+    <section class="card">
+        <span class="card-label" id="label-logistics">Logistics Dashboard</span>
+        <h2 id="title-logistics">Energy & Recovery</h2>
+        <div class="list-item"><span>Social Recovery (Sat/Sun)</span><span class="status-tag" style="color:var(--gold)">Protected</span></div>
+        <div class="list-item"><span>Financial Transparency Portal</span><span class="status-tag">Encrypted</span></div>
+        <div class="list-item"><span>Alignment Framework v1.0</span><span class="status-tag">Aligned</span></div>
+    </section>
 
-  <section class="card">
-    <span class="card-label">The Library</span>
-    <h2>Intellectual Exchange</h2>
-    <div class="list-item"><span>African Literature Review</span></div>
-    <div class="list-item"><span>OHADA Legal Frameworks</span></div>
-    <div class="list-item"><span>Digital Economy Taxation</span></div>
-    <div class="list-item"><span>Mbougar Sarr Study Group</span></div>
-  </section>
+    <section class="card">
+        <span class="card-label" id="label-quiet">The Quiet Room</span>
+        <h2 id="title-quiet">Silent Exchange</h2>
+        <p id="quiet-desc" style="font-size: 0.9rem; font-style: italic;">"A minimalist sanctuary where words carry weight and emotional labor is removed."</p>
+        <button class="btn-main" onclick="toggleFocus()" id="btn-focus">Enter Sanctuary</button>
+    </section>
 
-  <section class="card">
-    <span class="card-label">The Ledger</span>
-    <h2>Mutual Alignment</h2>
-    <p style="font-size: 0.95rem; color: #555; margin-bottom: 15px;">
-      "Intimacy is an act of design. This partnership acknowledges the weight of your leadership and the precision of your mind."
-    </p>
-    <div class="list-item"><span>Protocol Status</span><span class="status-tag" style="background: #e8f5e9; color: #2e7d32;">Fully Aligned</span></div>
-  </section>
+    <section class="card">
+        <span class="card-label" id="label-legacy">Legacy Module</span>
+        <h2 id="title-legacy">Mentorship & Support</h2>
+        <div class="list-item"><span>Academic Support (Siblings)</span><span class="status-tag">Active</span></div>
+        <div class="list-item"><span>Professional Transition (Gabon)</span><span class="status-tag">Strategy Phase</span></div>
+    </section>
 
-</div>
-
-<div class="action-bar">
-  <button class="btn" onclick="toggleFocus()">Request Sanctuary Mode</button>
+    <section class="card" style="grid-column: span 1;">
+        <span class="card-label" id="label-counsel">Daily Mandate</span>
+        <div class="motivation-box">
+            <span class="quote-text" id="scripture">"Commit your work to the Lord, and your plans will be established."</span>
+            <span class="bible-ref" id="reference">Proverbs 16:3</span>
+        </div>
+        <button class="lang-btn" style="border-color: var(--gold); color: var(--gold);" onclick="refreshMotivation()" id="btn-refresh">New Counsel</button>
+    </section>
 </div>
 
 <div id="focus-overlay" onclick="toggleFocus()">
-  <h2 style="font-family: 'Playfair Display'; color: #999; font-weight: 400; font-style: italic;">
-    The court of public life is adjourned.<br>Welcome to the quiet.
-  </h2>
+    <h2 style="font-family: 'Playfair Display'; color: #999; font-weight: 400; font-style: italic;">The court is adjourned. Silence is prioritized.</h2>
 </div>
 
 <script>
-// CUSTOM CURSOR LOGIC
+// CURSOR
 const cursor = document.getElementById('law-cursor');
-const icon = cursor.querySelector('.scales-icon');
-
 document.addEventListener('mousemove', (e) => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top = e.clientY + 'px';
+    cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
 });
 
-// INTERACTIVE CURSOR
-document.querySelectorAll('button, .card').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    icon.style.transform = 'rotate(15deg) scale(1.2)';
-    icon.style.fill = '#b2945e'; // Gold hover
-  });
-  el.addEventListener('mouseleave', () => {
-    icon.style.transform = 'rotate(0deg) scale(1)';
-    icon.style.fill = '#2c3e50';
-  });
-});
-
-// MOTIVATION DATABASE
-const motivations = [
-  {
-    s: "She is clothed with strength and dignity, and she laughs without fear of the future.",
-    r: "Proverbs 31:25",
-    w: "Your preparation is your power. Trust the discipline you've built; your future is already aligned."
+// MULTILINGUAL DATA
+const translations = {
+  fr: {
+    title: "Le Partenariat Stratégique", sub: "Protocole Nexus // Jurisprudence de l'Amour",
+    res: "Bibliothèque de Ressources", log: "Tableau de Bord Logistique", qui: "La Chambre de Calme", leg: "Module d'Héritage",
+    splashT: "Protocole de Confidentialité & d'Accès", refresh: "Nouveau Conseil",
+    mots: [{s: "Recommande à l'Éternel tes œuvres, et tes projets réussiront.", r: "Proverbes 16:3"}]
   },
-  {
-    s: "Commit your work to the Lord, and your plans will be established.",
-    r: "Proverbs 16:3",
-    w: "Your professional rigor is a form of integrity. Every document you draft is a brick in the house of your legacy."
+  en: {
+    title: "The Strategic Partnership", sub: "Nexus Protocol // Jurisprudence of Love",
+    res: "Resource Library", log: "Logistics Dashboard", qui: "The Quiet Room", leg: "Legacy Module",
+    splashT: "Confidentiality & Access Protocol", refresh: "New Counsel",
+    mots: [{s: "Commit your work to the Lord, and your plans will be established.", r: "Proverbs 16:3"}]
   },
-  {
-    s: "I can do all things through Christ who strengthens me.",
-    r: "Philippians 4:13",
-    w: "Whether navigating complex fiscal codes or supporting your family, you possess an inexhaustible source of strength."
-  },
-  {
-    s: "The Lord will manifest justice for you; He will make your righteousness shine like the dawn.",
-    r: "Psalm 37:6",
-    w: "Continue to advocate for truth and clarity. Your analytical mind is one of your greatest gifts to the world."
+  ko: {
+    title: "전략적 파트너십", sub: "넥서스 프로토콜 // 사랑의 법학",
+    res: "리소스 라이브러리", log: "물류 대시보드", qui: "고요한 방", leg: "레거시 모듈",
+    splashT: "기밀성 및 액세스 프로토콜", refresh: "새로운 조언",
+    mots: [{s: "너의 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라", r: "잠언 16:3"}]
   }
-];
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+    currentLang = lang;
+    const t = translations[lang];
+    document.getElementById('nav-title').textContent = t.title;
+    document.getElementById('nav-sub').textContent = t.sub;
+    document.getElementById('label-resource').textContent = t.res;
+    document.getElementById('label-logistics').textContent = t.log;
+    document.getElementById('label-quiet').textContent = t.qui;
+    document.getElementById('label-legacy').textContent = t.leg;
+    document.getElementById('splash-title').textContent = t.splashT;
+    document.getElementById('btn-refresh').textContent = t.refresh;
+    refreshMotivation();
+}
 
 function refreshMotivation() {
-  const random = motivations[Math.floor(Math.random() * motivations.length)];
-  document.getElementById('scripture').textContent = `"${random.s}"`;
-  document.getElementById('reference').textContent = random.r;
-  document.getElementById('daily-word').textContent = random.w;
+    const list = translations[currentLang].mots;
+    const random = list[Math.floor(Math.random() * list.length)];
+    document.getElementById('scripture').textContent = `"${random.s}"`;
+    document.getElementById('reference').textContent = random.r;
 }
 
-// FOCUS MODE TOGGLE
 function toggleFocus() {
-  const overlay = document.getElementById('focus-overlay');
-  overlay.style.display = (overlay.style.display === 'flex') ? 'none' : 'flex';
+    const overlay = document.getElementById('focus-overlay');
+    overlay.style.display = (overlay.style.display === 'flex') ? 'none' : 'flex';
 }
-
-// STAGGERED REVEAL
-document.querySelectorAll('.card').forEach((card, i) => {
-  card.style.animationDelay = `${i * 0.1}s`;
-});
 </script>
-
 </body>
 </html>
